@@ -1,12 +1,9 @@
 PHP EPP Client
 ==============
-[![Latest Stable Version](https://poser.pugx.org/metaregistrar/php-epp-client/v/stable)](https://packagist.org/packages/metaregistrar/php-epp-client)
-[![Total Downloads](https://poser.pugx.org/metaregistrar/php-epp-client/downloads)](https://packagist.org/packages/metaregistrar/php-epp-client)
-[![Latest Unstable Version](https://poser.pugx.org/metaregistrar/php-epp-client/v/unstable)](https://packagist.org/packages/metaregistrar/php-epp-client)
-
-
 
 **Object-oriented PHP EPP Client.**
+
+This repository is Exonet's fork of [metaregistrar/php-epp-client](https://github.com/metaregistrar/php-epp-client). It follows upstream and adds Exonet's own patches on top.
 
 Welcome to the "object-oriented EPP client in PHP" project.
 
@@ -20,7 +17,7 @@ This project supports the following:
 - Public/private key client certificates for connecting to EPP service (for example see Registries/IIS)
 - Connection to EPP via HTTP/SSL (for example see Registries/Openprovider)
 - DNSSEC transactions
-- Registry sunrise, landrush and claims periods (draft-ietf-eppext-launchphase)
+- Registry sunrise, landrush and claims periods (RFC 8334)
 - TMCH/TMDB CNIS retrieval examples with standard ICANN registrar message
 
 This code will provide you with a fully functional EPP client to connect to any registry world-wide that supports EPP.
@@ -53,8 +50,6 @@ Currently supported registries:
 - SK-NIC (.sk)
 
 
-All code changes are tested automatically with the phpunit tests in the Tests directory
-
 Example scipts in the main directory:
 
 | File                   | Description                                                                                                                 |
@@ -70,8 +65,8 @@ Example scipts in the main directory:
 |createdomain.php        | Register a domain name in general availability phase.                                                                       |
 |signdomain.php          | DNSSEC sign a domain name.                                                                                                  |
 |poll.php                | List registry poll messages and confirm a message.                                                                          |
-|checklaunchdomain.php   | Check domain name in 'claims' phase of draft-ietf-eppext-launchphase and check if the domain is free.                       |
-|createlaunchdomain.php  | Register domain name in 'claims' phase of draft-ietf-eppext-launchphase.                                                    |
+|checklaunchdomain.php   | Check domain name in 'claims' phase of RFC 8334 and check if the domain is free.                                            |
+|createlaunchdomain.php  | Register domain name in 'claims' phase of RFC 8334.                                                                         |
 |checktmchdomain.php     | Check domain name in the 'claims' phase and check if the domain has a claim and retrieve the cnis info from the TMCH.       |
 |test-claim.php          | Connect to the TMCH test service and retrieve the list of domain names, query cnis info and display icann std warning msg.  |
 |createclaimeddomain.php | Create domain name that has a tmch claim in the claims phase of the launch.                                                 |
@@ -82,7 +77,7 @@ Example scipts in the main directory:
 How to use this repository
 --------------------------
 
-1. Check out the latest version from github. (Or `composer require metaregistrar/php-epp-client`)
+1. Check out the latest version from github. (Or `composer require metaregistrar/php-epp-client` with a `vcs` repository in your `composer.json` that points to `https://github.com/exonet/php-epp-client`, otherwise Composer installs upstream from Packagist.)
 2. Use the `Examples/checkdomain.php` and create a connection to your favorite registry (for example `new Metaregistrar\EPP\metaregEppConnection()`).
 3. Create a `settings.ini` in with the following contents:
 ```
